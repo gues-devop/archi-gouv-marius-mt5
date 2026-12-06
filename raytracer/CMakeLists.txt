@@ -60,6 +60,7 @@ if(BUILD_TESTING)
         tests/camera/test_camera.cpp
         tests/colour/test_colour.cpp
         tests/geometry/test_plane.cpp
+        tests/geometry/test_triangle.cpp
         tests/image/test_image.cpp
         tests/image/test_png_saver.cpp
         tests/light/test_light.cpp

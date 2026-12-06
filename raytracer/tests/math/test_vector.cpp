@@ -52,6 +52,17 @@ TEST_CASE("vectors can calculate a dot product") {
     REQUIRE(first.dot(second) == 32);
 }
 
+TEST_CASE("vectors can calculate a cross product") {
+    const Vector first(1, 2, 3);
+    const Vector second(4, 5, 6);
+
+    const Vector result = first.cross(second);
+
+    REQUIRE(result.x() == -3);
+    REQUIRE(result.y() == 6);
+    REQUIRE(result.z() == -3);
+}
+
 TEST_CASE("vectors can calculate their length") {
     const Vector vector(0, 3, 4);
 

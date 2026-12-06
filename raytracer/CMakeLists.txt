@@ -22,6 +22,7 @@ add_library(raytracer_core
     src/camera/camera.cpp
     src/colour/colour.cpp
     src/geometry/plane.cpp
+    src/geometry/triangle.cpp
     src/greeting.cpp
     src/image/image.cpp
     src/io/png_saver.cpp

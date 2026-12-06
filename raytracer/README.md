@@ -14,6 +14,7 @@ Linux-based development environment.
   - Linux: GCC or Clang
 - Git and an internet connection the first time CMake configures the project
   (LodePNG is fetched; Catch2 is also fetched and built when testing is enabled)
+- libjpeg-turbo development files (or a compatible JPEG library)
 
 ## Build, run, and test
 
@@ -26,8 +27,8 @@ make run
 make test
 ```
 
-`make run` renders a 512x512 image with a red sphere and a gray plane, and
-writes it to `output.png` in the project root.
+`make run` renders a 512x512 image with a red sphere, a gray plane, and a
+triangle, and writes it to `output.jpg` in the project root.
 
 Clean the generated build directory:
 

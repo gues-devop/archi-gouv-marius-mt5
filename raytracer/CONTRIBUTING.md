@@ -18,7 +18,8 @@ and GNU Make. It does not configure or build the project automatically; run
 
 Install CMake 3.21 or newer, GNU Make, Git, and a C++20 compiler. The first
 configuration fetches LodePNG (and Catch2 when tests are enabled), so it
-requires an internet connection.
+requires an internet connection. Install libjpeg-turbo development files (or a compatible JPEG
+library) for JPEG output.
 
 ## Build, run, and test
 

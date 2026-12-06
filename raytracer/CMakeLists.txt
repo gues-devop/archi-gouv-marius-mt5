@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.20)
 
 project(raytracer LANGUAGES CXX)
 
+find_package(JPEG REQUIRED)
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -22,8 +24,10 @@ add_library(raytracer_core
     src/camera/camera.cpp
     src/colour/colour.cpp
     src/geometry/plane.cpp
+    src/geometry/triangle.cpp
     src/greeting.cpp
     src/image/image.cpp
+    src/io/jpeg_saver.cpp
     src/io/png_saver.cpp
     src/light/light.cpp
     src/material/flat_shader.cpp
@@ -34,7 +38,7 @@ add_library(raytracer_core
     src/sphere/sphere.cpp
 )
 target_include_directories(raytracer_core PUBLIC include)
-target_link_libraries(raytracer_core PRIVATE lodepng)
+target_link_libraries(raytracer_core PRIVATE lodepng JPEG::JPEG)
 
 add_executable(raytracer src/main.cpp)
 target_link_libraries(raytracer PRIVATE raytracer_core)
@@ -60,7 +64,9 @@ if(BUILD_TESTING)
         tests/camera/test_camera.cpp
         tests/colour/test_colour.cpp
         tests/geometry/test_plane.cpp
+        tests/geometry/test_triangle.cpp
         tests/image/test_image.cpp
+        tests/image/test_jpeg_saver.cpp
         tests/image/test_png_saver.cpp
         tests/light/test_light.cpp
         tests/material/test_material.cpp
@@ -72,7 +78,7 @@ if(BUILD_TESTING)
         tests/math/test_vector.cpp
     )
     target_link_libraries(raytracer_tests
-        PRIVATE raytracer_core Catch2::Catch2WithMain lodepng
+        PRIVATE raytracer_core Catch2::Catch2WithMain lodepng JPEG::JPEG
     )
     include(Catch)
     catch_discover_tests(raytracer_tests)

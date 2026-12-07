@@ -1,0 +1,6 @@
+.git
+**/build
+raytracer/
+output.jpg
+output.png
+raytracer.png

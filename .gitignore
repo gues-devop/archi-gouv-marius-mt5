@@ -1,0 +1,7 @@
+build/
+raytracer.png
+.cache/
+.vscode/.cmake/
+.vscode/cmake-kits.json
+output.png
+output.jpg
